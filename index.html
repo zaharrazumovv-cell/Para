@@ -1,0 +1,74 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Деревня из 100 человек</title>
+<link href="https://fonts.googleapis.com/css2?family=Neucha&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#efe6d2;--i:#211d19;--c:#d2694a;--s:#8ea57c;--b:#8bb4c4;--m:#e5b447}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+body{background:var(--p);color:var(--i);font:500 clamp(15px,1.7vw,22px)/1.45 Nunito,sans-serif}
+main{height:100%;display:flex;flex-direction:column;padding:3vh 5vw 74px;overflow:auto}
+h1{font:400 clamp(30px,5vw,68px)/1.05 Neucha,cursive;max-width:20ch;animation:in .6s both}
+p{max-width:65ch;margin-top:.5em;animation:in .6s .1s both}
+#st{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:12px 0;animation:in .7s .2s both}
+@keyframes in{from{opacity:0;transform:translateY(24px) rotate(-.6deg)}}
+button{font:800 1em Nunito,sans-serif;color:var(--i);background:#fffaf0;border:3px solid var(--i);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:9px 18px;cursor:pointer;box-shadow:3px 4px 0 var(--i);transition:.2s}
+button:hover{transform:translate(-1px,-2px) rotate(-1deg)}button:active{transform:translate(3px,4px);box-shadow:none}
+button.on{background:var(--m)}button:focus-visible{outline:4px solid var(--b)}
+.r{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+svg{max-width:100%;overflow:visible;stroke:var(--i);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:url(#w)}
+svg text{stroke:none;fill:var(--i);font:24px Neucha,cursive;text-anchor:middle}
+.big{font:clamp(44px,8vw,110px)/1 Neucha,cursive;text-align:center}
+.say{font:1.5em Neucha,cursive;text-align:center;min-height:2.6em;max-width:36ch}
+.men{display:grid;grid-template-columns:repeat(20,1fr);width:min(100%,760px,100vh);gap:3px}
+.men svg{filter:none;transition:.4s}.men .hit{color:var(--c);transform:translateY(-6px)}
+.men path,.men circle{fill:currentColor;stroke:none}
+nav{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px}
+#n{font:1.4em Neucha,cursive;min-width:4ch;text-align:center}
+.bar{width:min(90%,700px);height:44px;border:3px solid var(--i);border-radius:30px 8px 26px 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--s);transition:width 1.6s cubic-bezier(.3,1.3,.5,1)}
+.men svg{animation:bob 2s ease-in-out infinite;cursor:pointer}@keyframes bob{50%{translate:0 -4px}}
+#g{position:fixed;left:8px;bottom:64px;display:flex;align-items:flex-end;gap:8px;pointer-events:none;z-index:2}#g svg{width:74px}#g.hop svg{animation:hop .6s}@keyframes hop{40%{translate:0 -24px;scale:.92 1.1}}
+#s{background:#fffaf0;border:3px solid var(--i);border-radius:22px 22px 22px 3px;padding:8px 16px;max-width:min(62vw,520px);font:1.35em/1.25 Neucha,cursive}
+main{padding-bottom:180px}.d{display:flex;align-items:flex-end;gap:2vw;height:170px}.d b{width:clamp(52px,11vw,110px);height:150px;display:grid;place-items:center;text-align:center;font:1.1em Neucha,cursive;border:3px solid var(--i);border-radius:8px;background:var(--m);transform-origin:100% 100%;transition:.5s cubic-bezier(.6,0,1,.6)}.d b.f{rotate:28deg;background:var(--c)}
+.fl{width:clamp(130px,20vw,210px);height:150px;padding:0;background:none;border:0;box-shadow:none;perspective:700px}.fl div{height:100%;position:relative;transform-style:preserve-3d;transition:.7s cubic-bezier(.3,1.4,.5,1)}.fl.on{background:none}.fl.on div{transform:rotateY(180deg)}.fl span{position:absolute;inset:0;display:grid;place-content:center;padding:10px;backface-visibility:hidden;border:3px solid var(--i);border-radius:20px 6px 24px 8px;background:var(--b);font:1.5em/1.15 Neucha,cursive}.fl span+span{transform:rotateY(180deg);background:#fffaf0;font-size:1.15em}
+input[type=range]{width:min(90%,520px);accent-color:var(--c);height:36px}
+.c{position:fixed;top:-20px;width:12px;height:18px;border:2px solid var(--i);animation:fall 2.6s ease-in forwards}@keyframes fall{to{translate:0 110vh;rotate:720deg}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}svg{filter:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute;filter:none"><filter id="w"><feTurbulence id="tb" baseFrequency=".025" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
+<main><h1 id="h"></h1><p id="t"></p><div id="st"></div></main>
+<div id="g"><svg viewBox="0 0 80 100"><circle cx="40" cy="42" r="34" fill="var(--b)"/><path fill="var(--s)" d="M16 24q20-18 30-4t-14 14q-4 14-16 4M52 60q18-8 16 4l-12 10"/><circle cx="30" cy="44" r="3"/><circle cx="52" cy="44" r="3"/><path d="M32 56q9 9 18 0M28 75v18h-7M52 75v18h7"/></svg><div id="s" aria-live="polite"></div></div>
+<nav><button id="pv" aria-label="Назад">←</button><span id="n"></span><button id="nx" aria-label="Дальше">→</button><button id="fs">Во весь экран</button></nav>
+<script>
+const $=id=>document.getElementById(id),st=()=>$('st');
+const man='<svg viewBox="0 0 20 30"><circle cx="10" cy="7" r="6"/><path d="M3 29Q3 14 10 14T17 29Z"/></svg>';
+const men=`<div class="men">${man.repeat(100)}</div>`;
+const all=q=>[...document.querySelectorAll(q)];
+let timers=[];const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const say=x=>{$('s').textContent=x;const g=$('g');g.classList.remove('hop');void g.offsetWidth;g.classList.add('hop')};
+const put=h=>{st().innerHTML=h;all('.men svg').forEach((e,i)=>e.style.animationDelay=-(i*37%20)/10+'s')};
+function choose(items,fn){const r=document.createElement('div');r.className='r';items.forEach(x=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>{[...r.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');fn(x)};r.append(b)});st().append(r)}
+const light=k=>all('.men svg').forEach((e,i)=>later(()=>e.classList.toggle('hit',i<k),i*8));
+function cards(items){put('<div class="r">'+items.map(x=>`<button class="fl"><div><span>${x[0]}</span><span>${x[1]}</span></div></button>`).join('')+'</div>');let n=new Set;all('.fl').forEach((b,i)=>b.onclick=()=>{b.classList.toggle('on');say(items[i][1]);n.add(i);if(n.size==items.length)party(20)})}
+function party(n){for(let i=0;i<n;i++){const c=document.createElement('i');c.className='c';c.style.cssText=`left:${Math.random()*100}vw;background:var(--${'csbm'[i%4]});animation-delay:${Math.random()}s`;document.body.append(c);setTimeout(()=>c.remove(),4000)}}
+
+const slides=[
+['Если бы мир был деревней из 100 человек','Это наша деревня. Спроси её жителей, как им живётся.',()=>{put(men);say('Привет! Я покажу тебе деревню. Нажми на кнопку.');choose([['Нищета',10,'живут в крайней нищете'],['Еда',28,'не уверены, что смогут нормально питаться'],['Свет',8,'живут без электричества'],['Интернет',26,'никогда не бывают в сети']],x=>{light(x[1]);say(`${x[1]} из 100 ${x[2]}`)})}],
+['Одна беда тянет другую','Глобальные проблемы стоят рядом, как домино. Толкни первую.',()=>{const a=['Засуха','Дорогая еда','Бедность','Конфликт','Беженцы'];put(`<div class="d">${a.map(x=>`<b>${x}</b>`).join('')}</div>`);say('Всего один толчок…');choose([['Толкнуть',1],['Поставить заново',0]],x=>all('.d b').forEach((e,i)=>x[1]?later(()=>{e.classList.add('f');say(a[i]+(i<4?'…':'. И это уже касается всех!'))},i*550):e.classList.remove('f')))}],
+['Климат: подвинь ползунок','От доиндустриального уровня до 2025 года.',()=>{put(`<svg viewBox="0 0 200 190" width="260"><circle id="e" cx="100" cy="95" r="80" fill="#8bb4c4"/><circle cx="72" cy="80" r="5"/><circle cx="128" cy="80" r="5"/><path id="mo" d="M70 125q30 25 60 0"/></svg><div class="big" id="num">+0,00 °C</div><input type="range" id="rg" min="0" max="143" value="0" aria-label="Потепление">`);say('Согрей планету. Только осторожно.');$('rg').oninput=e=>{const v=+e.target.value,k=v/143;$('num').textContent='+'+(v/100).toFixed(2).replace('.',',')+' °C';$('e').setAttribute('fill',`hsl(${197-185*k} 55% 62%)`);$('mo').setAttribute('d',`M70 ${125+15*k}q30 ${25-50*k} 60 0`);if(v==143)say('2025 год. Пострадавших от климатических бедствий стало больше чем вдвое по сравнению с 2015.')}}],
+['Бедность и голод','Переверни карточки. За каждой цифрой люди.',()=>{cards([['1 из 10','живёт в крайней нищете'],['2,3 млрд','людей без продовольственной безопасности'],['150+ млн','детей отстают в росте']]);say('Что скрывается за цифрами?')}],
+['Войны гонят людей из дома','Представь, что это твой дом.',()=>{put(men);say('Вот мирная деревня.');choose([['Началась война',1]],()=>{all('.men svg').forEach((e,i)=>i%3||later(()=>{e.style.transition='2s';e.style.transform=`translateX(${i%20<10?-110:110}vw)`},i*25));say('Более 117,8 млн человек в мире были вынуждены покинуть дома (конец 2025).')})}],
+['Болезни не знают границ','Выбери стратегию и посмотри, что будет. Это наглядная модель, не расчёт.',()=>{put(men);say('В деревне появился вирус.');choose([['Каждый сам',99],['Действуем вместе',3]],x=>{timers.forEach(clearTimeout);const a=all('.men svg');a.forEach((e,i)=>{e.classList.remove('hit');const d=Math.hypot(i%20-9,(i/20|0)-2);if(d<x[1])later(()=>e.classList.add('hit'),d*220)});later(()=>say(x[1]>9?'Заболели все. Закрытая калитка не спасла.':'Быстрый обмен данными и помощь остановили вспышку.'),x[1]>9?2400:900)})}],
+['Долги против будущего','Ты министр финансов. Заплати по долгу и посмотри, что останется на школы.',()=>{let n=5;const d=()=>`<div class="big">${'🏫'.repeat(n)||'пусто'}</div>`;put('<div id="sc">'+d()+'</div>');say('Пять школ ждут денег. Это условная игра.');choose([['Платить по долгу',1],['Реструктурировать вместе',0]],x=>{n=x[1]?Math.max(0,n-1):5;$('sc').innerHTML=d();say(x[1]?'Внешний долг стран с низким и средним доходом: 8,9 трлн долларов (2024).':'Договорённость с кредиторами освобождает деньги на развитие.')})}],
+['В одиночку не выплыть','Доплыви до берега.',()=>{let p=0;put('<svg viewBox="0 0 400 150" width="600"><path d="M350 120V40l40 14-40 14" fill="var(--c)"/><g id="bt" style="transition:.6s cubic-bezier(.3,1.6,.5,1);transform-origin:80px 100px"><path d="M30 95h110q-10 35-55 35t-55-35Z" fill="var(--m)"/><circle cx="55" cy="75" r="12" fill="#fffaf0"/><circle cx="85" cy="70" r="12" fill="#fffaf0"/><circle cx="115" cy="75" r="12" fill="#fffaf0"/><path d="M55 90l-20 50M115 90l20 50"/></g><path d="M0 130q25-14 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" stroke="var(--b)"/></svg>');say('Нужно пять гребков.');choose([['Грести одному',0],['Грести вместе',1]],x=>{if(x[1])p=Math.min(5,p+1);$('bt').style.transform=x[1]?`translateX(${p*42}px)`:`translateX(${p*42}px) rotate(${Math.random()*50-25}deg)`;if(!x[1])say('Крутимся на месте: усилия есть, курса нет.');else{say(p<5?'Есть ход! Ещё '+(5-p):'Берег! Общие правила и деньги: ООН, ВОЗ, ВТО, МВФ.');if(p==5)party(50)}})}],
+['Когда мы смогли договориться','Открой все четыре победы.',()=>{cards([['Оспа','В 1980 году объявлена ликвидированной'],['Озон','После Монреальского протокола слой восстанавливается'],['Вода','С 2015 года доступ получил почти миллиард человек'],['Океан','17 января 2026 года вступил в силу договор об открытом море']]);say('Да, так тоже бывает!')}],
+['Где мы буксуем','Сколько задач целей устойчивого развития идут по плану или умеренно продвигаются?',()=>{put('<div class="big" id="num">50%</div><input type="range" id="rg" value="50" aria-label="Ваш ответ"><div class="bar"><i id="f"></i></div>');say('Поставь свой ответ и проверь.');choose([['Проверить',1]],()=>{$('f').style.width='36%';const v=+$('rg').value;say(`Твой ответ ${v}%, а верный 36% (из задач с данными о динамике). ${Math.abs(v-36)<6?'Почти в точку!':''}`)});$('rg').oninput=e=>$('num').textContent=e.target.value+'%'}],
+['Общая деревня, общая ответственность','Вопрос не в том, можем ли мы. Вопрос в том, договоримся ли.',()=>{put(men+'<button id="hd" style="touch-action:none;user-select:none">Держи, чтобы договориться</button>');say('Договориться быстро не получится. Не отпускай.');let n=0,id;const a=all('.men svg'),b=$('hd'),stop=()=>clearInterval(id);b.onpointerdown=b.onkeydown=()=>{stop();id=setInterval(()=>{if(!a[0].isConnected)return stop();if(n<100)a[n++].classList.add('hit');if(n==100){stop();party(90);say('Люди договорились. Значит, это возможно снова. Спасибо!')}},35)};b.onpointerup=b.onpointerleave=b.onkeyup=stop}]
+];
+let cur=0;
+function go(i){cur=Math.max(0,Math.min(10,i));timers.forEach(clearTimeout);timers=[];const[h,t,f]=slides[cur],old=st(),n=old.cloneNode(false);old.replaceWith(n);for(const id of['h','t']){const e=$(id),c=e.cloneNode();c.textContent=id==='h'?h:t;e.replaceWith(c)}f();$('n').textContent=cur+1+' / 11';try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
+$('fs').onclick=()=>{const d=document,p=d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.();p?.catch(()=>say('Здесь полный экран недоступен. Открой сайт в браузере.'))};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowRight','PageDown'].includes(e.key))go(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.target.closest('input,button')?null:e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>70)go(cur-Math.sign(d))});
+let k=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>$('tb').setAttribute('seed',k=++k%3),220);
+go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
